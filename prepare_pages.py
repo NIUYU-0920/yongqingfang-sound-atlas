@@ -1,0 +1,28 @@
+"""Assemble the public site from the reviewed release tree."""
+import os
+import re
+import shutil
+from pathlib import Path
+from urllib.parse import unquote
+
+base = os.environ.get("PAGES_BASE", "").rstrip("/")
+out = Path("publish")
+shutil.copytree("site", out)
+for first in out.rglob("*.part-00"):
+    name = first.name.removesuffix(".part-00")
+    with first.with_name(name).open("wb") as target:
+        for part in sorted(first.parent.glob(name + ".part-*")):
+            with part.open("rb") as source:
+                shutil.copyfileobj(source, target)
+            part.unlink()
+
+asset_path = re.compile(r"""(?<=[\x22'\x60(])/(?:assets|audio|experiments|saved-audio)/""")
+for path in out.rglob("*"):
+    if path.suffix in {".js", ".html", ".css", ".json"} and "head-tracking" not in path.parts:
+        content = path.read_text()
+        path.write_text(asset_path.sub(lambda match: base + match[0], content))
+for page in [out / "index.html", *out.glob("experiments/*.html")]:
+    for url in re.findall(r'(?:src|href)="([^"]+)"', page.read_text()):
+        if url.startswith(base + "/assets/"):
+            assert (out / unquote(url[len(base)+1:])).is_file(), url
+assert sum(p.stat().st_size for p in out.rglob("*") if p.is_file()) < 1_000_000_000

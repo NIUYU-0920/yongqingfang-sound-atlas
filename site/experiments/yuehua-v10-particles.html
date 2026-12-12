@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Yuehua Adornments · V10 3D Particle Preview</title>
+<style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#0b0b0a;color:#eee5d2;font:13px system-ui,-apple-system,"PingFang SC",sans-serif}canvas#scene{display:block;width:100vw;height:100vh;touch-action:none}header{position:fixed;top:24px;left:26px;pointer-events:none;text-shadow:0 2px 12px #000}header small{font-size:10px;letter-spacing:.2em;color:#c8b793}h1{font:25px serif;letter-spacing:.18em;margin:8px 0}header p{margin:0;font-size:12px;color:#c8bca9}nav{position:fixed;right:22px;top:24px;display:flex;gap:6px;max-width:65vw;flex-wrap:wrap;justify-content:flex-end}button,a{font:inherit;color:#efe3cd;background:#15191de8;border:1px solid #8f7b5466;border-radius:6px;padding:9px 12px;text-decoration:none;cursor:pointer}button:hover,a:hover{background:#3c3326}button:disabled{opacity:.45;cursor:wait}button:focus-visible,a:focus-visible{outline:2px solid #eac58c}footer{position:fixed;left:24px;bottom:24px;padding:12px 16px;border-radius:8px;background:#0e1419d9;border:1px solid #8c795533;line-height:1.8;pointer-events:none}#status{font-size:11px;color:#cfbd94}#map-wrap{position:fixed;right:24px;bottom:24px;background:#11161be8;border:1px solid #8c795533;border-radius:8px;padding:9px;pointer-events:none}#map-wrap small{display:block;color:#c7b594;font-size:10px;letter-spacing:.15em;margin-bottom:7px}#minimap{width:110px;height:190px}#loading{position:fixed;inset:0;display:grid;place-items:center;background:#080a0d}#loading>div{width:min(460px,86vw);padding:32px;border:1px solid #665b46;border-radius:12px;background:#11171d}#loading p{line-height:1.9;color:#c9bdab}progress{width:100%;height:4px;accent-color:#d5b87c}#loading[hidden]{display:none}#cross{position:fixed;top:50%;left:50%;width:3px;height:3px;border-radius:50%;background:#e6d2a655;pointer-events:none}#error{color:#ffbe9b;white-space:pre-wrap}@media(max-width:760px){header{top:16px;left:16px}h1{font-size:21px}nav{top:105px;left:16px;right:16px;max-width:none;justify-content:flex-start}nav button,nav a{padding:7px 9px;font-size:11px}footer{left:12px;bottom:12px;max-width:62vw;font-size:11px}#map-wrap{right:12px;bottom:12px}#minimap{width:82px;height:145px}}
+body.embedded header{top:72px}body.embedded nav a{display:none}@media(max-width:760px){body.embedded nav{top:145px}}
+</style>  <script type="module" crossorigin src="/assets/yuehuaV10Preview-DgZbMtMc.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="/assets/three-BcXA9Cvw.js">
+  <link rel="modulepreload" crossorigin href="/assets/SpatialAudioEditor-Dc9YZHFB.js">
+  <link rel="modulepreload" crossorigin href="/assets/ShopExteriorParticles-D35c36Fk.js">
+  <link rel="modulepreload" crossorigin href="/assets/surfaceScatter-ZNKw3j9T.js">
+  <link rel="modulepreload" crossorigin href="/assets/DreamParticleStyle-BlSCLJPP.js">
+  <link rel="modulepreload" crossorigin href="/assets/ScenePhotoHotspot-BAW-nHkq.js">
+  <link rel="modulepreload" crossorigin href="/assets/GLTFLoader-x_ev9Lvb.js">
+  <link rel="modulepreload" crossorigin href="/assets/RoomEnvironment-CjtP-M_n.js">
+  <link rel="modulepreload" crossorigin href="/assets/atlasConfig-BCletVC8.js">
+  <link rel="modulepreload" crossorigin href="/assets/spark-BNjQNwRo.js">
+  <link rel="stylesheet" crossorigin href="/assets/SpatialAudioEditor-BMfXyJIx.css">
+  <link rel="stylesheet" crossorigin href="/assets/ScenePhotoHotspot-Dbk4Xa-G.css">
+</head><body>
+<canvas id="scene" aria-label="Yuehua Adornments 3D Particle Shop"></canvas>
+<header><small>YUEHUA ADORNMENTS / PARTICLE SPACE</small><h1>Yuehua Adornments</h1><p>V10 Solid Layout · Standalone Preview</p></header>
+<nav aria-label="Preview Viewpoints"><button data-view="entrance" disabled>Return to Entrance</button><button data-view="crown" disabled>Front Crown Display</button><button data-view="sedans" disabled>Four Bridal Sedan Chairs</button><button data-view="palace" disabled>Back Room Palace</button><button data-view="back" disabled>Look Back from the Rear</button><button id="tour" disabled>Tour the Aisle</button><button id="replay" disabled>Replay Entrance</button><button id="float" disabled aria-pressed="true">Floating: On</button><a href="/#scene/cantonese-opera-museum/main-stage" target="_blank" rel="noopener">Compare with Main Stage</a></nav>
+<div id="cross"></div>
+<footer>WASD or arrows to move · Shift to sprint · Drag to look<br>Cursor interaction: lens, highlights, and soft trails · Wall and cabinet collision enabled<br><span id="status" role="status">Loading V10…</span></footer>
+<aside id="map-wrap"><small>Shop Plan · Current Position</small><canvas id="minimap" width="220" height="380"></canvas></aside>
+<div id="loading"><div><small>V10 · 3D Particle Scene</small><h2>Preparing Yuehua Adornments</h2><p id="load-copy">Loading the solid model. Particles are cached after the first generation.</p><progress id="progress" value="0" max="1"></progress><p id="error"></p></div></div></body></html>

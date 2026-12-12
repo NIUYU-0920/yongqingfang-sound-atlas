@@ -20,8 +20,16 @@ asset_path = re.compile(r"""(?<=[\x22'\x60(])/(?:assets|audio|experiments|saved-
 for path in out.rglob("*"):
     if path.suffix in {".js", ".html", ".css", ".json"} and "head-tracking" not in path.parts:
         content = path.read_text()
-        path.write_text(asset_path.sub(lambda match: base + match[0], content))
+        content = asset_path.sub(lambda match: base + match[0], content)
+        if path.suffix == ".js":
+            content = content.replace("Saved to the local project", "Saved in this browser")
+            content = content.replace("The same project can read it in another browser.", "Edits belong to this browser.")
+        path.write_text(content)
 for page in [out / "index.html", *out.glob("experiments/*.html")]:
+    contents = page.read_text()
+    contents = contents.replace("</head>", f'<script src="{base}/assets/pages-local-saves.js"></script></head>', 1)
+    contents = contents.replace('Saved to the local project', 'Saved in this browser')
+    page.write_text(contents)
     for url in re.findall(r'(?:src|href)="([^"]+)"', page.read_text()):
         if url.startswith(base + "/assets/"):
             assert (out / unquote(url[len(base)+1:])).is_file(), url

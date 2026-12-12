@@ -9,5 +9,4 @@ The build excludes local saves, backups, training models and desktop packages.
 The approved imported sounds are included as browser-compatible 24 kHz PCM WAV
 with sanitized scene manifests. Verify all scenes over HTTPS with camera permission
 after deployment.
-Desktop save POST endpoints require a separate web implementation if editing
-and persistence are required in the browser.
+Audio and visual edits in the Pages edition are saved per browser in IndexedDB.
